@@ -1,0 +1,122 @@
+{
+  "name": "omni-prompt-enhancer",
+  "displayName": "Omni-Prompt Enhancer",
+  "description": "Turns a lazy prompt into a context-aware, CO-STAR structured prompt using your active file, selection, diagnostics, and project type.",
+  "version": "0.0.1",
+  "publisher": "omni-prompt",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/omni-prompt-enhancer"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "omni.enhancePrompt",
+        "title": "Omni-Enhancer: Create Context-Aware Prompt"
+      },
+      {
+        "command": "omni.setApiKey",
+        "title": "Omni-Enhancer: Set Gemini API Key"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "omni.enhancePrompt",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      }
+    ],
+    "configuration": {
+      "title": "Omni-Prompt Enhancer",
+      "properties": {
+        "omni.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Fallback Gemini API key, stored in plaintext settings. Prefer running 'Omni-Enhancer: Set Gemini API Key', which stores it encrypted via VS Code SecretStorage."
+        },
+        "omni.model": {
+          "type": "string",
+          "enum": [
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-3.5-flash"
+          ],
+          "default": "gemini-2.5-flash",
+          "description": "Gemini model used to enhance prompts. Flash-Lite is the cheapest/fastest option."
+        },
+        "omni.targetTool": {
+          "type": "string",
+          "enum": [
+            "Generic",
+            "GitHub Copilot",
+            "ChatGPT",
+            "Claude",
+            "Cursor"
+          ],
+          "default": "Generic",
+          "description": "The AI assistant you'll paste the enhanced prompt into. Subtly tailors the output style."
+        },
+        "omni.includeRelatedFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Statically follow local imports in the active file and include short snippets as extra context."
+        },
+        "omni.maxContextChars": {
+          "type": "number",
+          "default": 6000,
+          "description": "Upper bound on characters of code/context sent to Gemini per request, to control token usage and cost."
+        }
+      }
+    },
+    "problemMatchers": [
+      {
+        "name": "esbuild-watch",
+        "label": "esbuild watch",
+        "owner": "esbuild",
+        "source": "esbuild",
+        "applyTo": "closedDocuments",
+        "fileLocation": "absolute",
+        "pattern": [
+          {
+            "regexp": "^✘ \\[ERROR\\] (.+)$",
+            "message": 1
+          },
+          {
+            "regexp": "^\\s+(.+):(\\d+):(\\d+):$",
+            "file": 1,
+            "line": 2,
+            "column": 3
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^\\[watch\\] build started",
+          "endsPattern": "^\\[watch\\] build finished"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check-types": "tsc --noEmit",
+    "vscode:prepublish": "node esbuild.js --production"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "^20.11.5",
+    "typescript": "^5.3.3",
+    "esbuild": "^0.21.5"
+  }
+}

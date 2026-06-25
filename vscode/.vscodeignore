@@ -1,0 +1,9 @@
+.vscode/**
+src/**
+.gitignore
+esbuild.js
+tsconfig.json
+package-lock.json
+make-icon.cjs
+**/*.map
+node_modules/**
